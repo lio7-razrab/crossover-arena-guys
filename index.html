@@ -71,7 +71,6 @@ body{background:#05060f;color:#fff;display:flex;align-items:center;justify-conte
 <div id="end"><h1 id="et" style="color:#f6d365;font-size:4.2vh">ПОБЕДА!</h1><p id="er" style="font-size:2.1vh;margin:1vh 0;font-weight:800">+1 🏆 | +15 💎</p><div style="display:flex;gap:1vw"><button type="button" class="btn" id="rbtn">🔄 РЕВАНШ</button><button type="button" class="btn" id="mbtn" style="background:linear-gradient(180deg,#ff0844,#ffb199);color:#fff">🚪 ВЫЙТИ В ЛОББИ</button></div></div>
 </div>
 <script>
-const sv=JSON.parse(localStorage.getItem('cg_clean_v2')||'{"n":"lio7","c":0,"g":30,"d":"","u":"s0,","adm":false}');
 let snd=true,actx=null;
 function beep(f,d,t,v){if(!snd)return;try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 const MAPS=Array.of({id:'traps',n:'⚙️ Кевин с ловушками'},{id:'neon',n:'🌃 Кибер'},{id:'roof',n:'🏙️ Крыша'},{id:'school',n:'🏫 Школа'},{id:'stadium',n:'🏟️ Стадион'});
@@ -93,7 +92,7 @@ function updateUI(){
 const jv=JSON.stringify(sv);localStorage.setItem('cg_clean_v2',jv);document.cookie='cgs='+encodeURIComponent(jv)+';max-age=315360000;path=/';
 diffs.innerHTML='';[{v:0,n:'🟢 Лёгкий'},{v:1,n:'🟡 Средний'},{v:2,n:'🔴 Очень сложный'}].forEach(df=>{const b=document.createElement('button');b.className='sc'+(botDiff===df.v?' act':'');b.style.fontSize='1vh';b.style.padding='.3vh .4vw';b.textContent=df.n;b.onclick=()=>{beep(560,.08);botDiff=df.v;updateUI()};diffs.appendChild(b)});
 maps.innerHTML='';MAPS.forEach(m=>{const b=document.createElement('button');b.className='sc'+(curM===m.id?' act':'');b.style.fontSize='1vh';b.style.padding='.3vh .4vw';b.textContent=m.n;b.onclick=()=>{beep(520,.08);curM=m.id;updateUI()};maps.appendChild(b)});
-    if(adm||sv.u.includes(id+',')){const b=document.createElement('button');b.className='sc'+(myH===id?' act':'');b.textContent=h.i+' '+h.n;b.onclick=()=>{beep(600,.08);myH=id;updateUI()};ss.appendChild(b)}
+    
     const eb=document.createElement('button');eb.className='sc'+(botH===id?' act':'');eb.style.fontSize='1vh';eb.style.padding='.3vh';eb.textContent=h.i+' '+h.n;eb.onclick=()=>{beep(440,.08);botH=id;updateUI()};es.appendChild(eb);
   });
 }
