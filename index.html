@@ -171,5 +171,29 @@ gX.fillStyle='#fff';gX.font='bold 17px sans-serif';gX.textAlign='left';gX.fillTe
 if(fat>0)fat--;if(winT>0)winT--;if(!over||winT>0)requestAnimationFrame(battleLoop);
 }
 </script>
+  <div id="m-ctrl" style="display:none;position:absolute;inset:0;pointer-events:none;z-index:12">
+  <div style="position:absolute;bottom:2.5vh;left:2vw;display:flex;gap:1.5vw;pointer-events:auto">
+    <button id="b-l" style="width:11vh;height:11vh;border-radius:50%;background:rgba(0,242,254,.25);border:2px solid #00f2fe;color:#fff;font-size:3.5vh;font-weight:900">◀</button>
+    <button id="b-r" style="width:11vh;height:11vh;border-radius:50%;background:rgba(0,242,254,.25);border:2px solid #00f2fe;color:#fff;font-size:3.5vh;font-weight:900">▶</button>
+  </div>
+  <div style="position:absolute;bottom:2.5vh;right:2vw;display:flex;gap:1.2vw;align-items:flex-end;pointer-events:auto">
+    <button id="b-q" style="width:8vh;height:8vh;border-radius:50%;background:rgba(246,211,101,.3);border:2px solid #f6d365;color:#fff;font-size:2vh;font-weight:900">Q</button>
+    <button id="b-e" style="width:9vh;height:9vh;border-radius:50%;background:rgba(255,8,68,.4);border:2px solid #ff0844;color:#fff;font-size:2.2vh;font-weight:900">☠️</button>
+    <button id="b-p" style="width:10vh;height:10vh;border-radius:50%;background:rgba(67,233,123,.3);border:2px solid #43e97b;color:#fff;font-size:3vh;font-weight:900">👊</button>
+    <button id="b-s" style="width:11vh;height:11vh;border-radius:50%;background:rgba(255,159,28,.35);border:2px solid #ff9f1c;color:#fff;font-size:3vh;font-weight:900">🔥</button>
+    <button id="b-j" style="width:10vh;height:10vh;border-radius:50%;background:rgba(79,172,254,.3);border:2px solid #4facfe;color:#fff;font-size:3vh;font-weight:900">▲</button>
+  </div>
+</div>
+<script>
+const mc=document.getElementById('m-ctrl');
+const isTouch=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
+setInterval(()=>{mc.style.display=(isTouch&&gcv.style.display==='block'&&!over)?'block':'none'},100);
+function bindKey(id,code){const el=document.getElementById(id);el.ontouchstart=e=>{e.preventDefault();keys.add(code)};el.ontouchend=e=>{e.preventDefault();keys.delete(code)}}
+bindKey('b-l','KeyA');bindKey('b-r','KeyD');bindKey('b-j','KeyW');
+document.getElementById('b-p').ontouchstart=e=>{e.preventDefault();if(!over&&p1&&!p1.punchT)p1.punch(p2)};
+document.getElementById('b-s').ontouchstart=e=>{e.preventDefault();if(!over&&p1&&!p1.coolT)p1.sup(p2)};
+document.getElementById('b-q').ontouchstart=e=>{e.preventDefault();if(myH==='s31'&&!over){omniIdx=(omniIdx+1)%ALL_PWS.length;beep(740,.1);updateUI()}};
+document.getElementById('b-e').ontouchstart=e=>{e.preventDefault();if(p1&&p2&&p2.hp>0&&p2.hp<=p2.mhp*.25&&!over)p1.fat(p2)};
+</script>
 </body>
 </html>
