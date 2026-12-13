@@ -198,5 +198,20 @@ document.getElementById('b-s').ontouchstart=e=>{e.preventDefault();if(!over&&p1&
 document.getElementById('b-q').ontouchstart=e=>{e.preventDefault();if(myH==='s31'&&!over){omniIdx=(omniIdx+1)%ALL_PWS.length;beep(740,.1);updateUI()}};
 document.getElementById('b-e').ontouchstart=e=>{e.preventDefault();if(p1&&p2&&p2.hp>0&&p2.hp<=p2.mhp*.25&&!over)p1.fat(p2)};
 </script>
+  <script>
+function fitScreen(){
+  const s=document.getElementById('scr');
+  s.style.width=window.innerWidth+'px';
+  s.style.height=window.innerHeight+'px';
+  const portrait=window.innerHeight>window.innerWidth;
+  document.querySelectorAll('#m-ctrl button').forEach(b=>{
+    b.style.width=portrait?'13vw':'10vh';
+    b.style.height=portrait?'13vw':'10vh';
+  });
+}
+window.addEventListener('resize',fitScreen);
+window.addEventListener('orientationchange',()=>setTimeout(fitScreen,150));
+fitScreen();
+</script>
 </body>
 </html>
