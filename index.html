@@ -74,7 +74,8 @@ const sv=JSON.parse(localStorage.getItem('cg_clean_v2')||'{"n":"lio7","c":0,"g":
 let snd=true,actx=null;
 function beep(f,d,t,v){if(!snd)return;try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 const MAPS=Array.of({id:'traps',n:'⚙️ Кевин с ловушками'},{id:'neon',n:'🌃 Кибер'},{id:'roof',n:'🏙️ Крыша'},{id:'school',n:'🏫 Школа'},{id:'stadium',n:'🏟️ Стадион'});
-const RAW=
+function getSave(){try{const c=document.cookie.split('; ').find(r=>r.startsWith('cgs='));return JSON.parse(localStorage.getItem('cg_clean_v2')||(c?decodeURIComponent(c.split('=')[1]):'null'))}catch(e){return null}}
+const sv=getSave()||{"n":"lio7","c":0,"g":30,"d":"","u":"s0,","adm":false};
 "Лёха (Без сил)|🧍|0|none|#7f8fa6|none|#fad390|#000|7|1.0|flip|tee|#4b2e1e;Крик|🔪|50|knife|#111|#000|#fff|#000|8|1.0|shoot|hoodie|#000;Кевин|⚙️|400|rocket|#eb2f06|#111|#fad390|#ff0844|10|1.15|smash|hoodie|#4b2e1e;Маска|🎭|280|triple|#2ed573|#fbc531|#2ed573|#000|11|1.05|flip|hoodie|#ffd32a;Хоумлендер|👁️|90|laser|#1e3799|#eb2f06|#fad390|#f00|7|1.05|fly|tee|#ffd32a;Супермен|🦸|110|laser|#0984e3|#d63031|#fad390|#0ff|7.5|1.08|fly|tee|#111;"+
 "Саб-Зиро|❄️|80|freeze|#0984e3|none|#fad390|#0ff|8.5|1.02|aura|tee|none;Дракула|🧛|85|vamp|#2d3436|#b33939|#dfe6e9|#f00|7.5|1.05|bats|hoodie|#111;Веном|🕷️|140|pull|#111|none|#111|#fff|8.5|1.25|smash|tee|none;Бэтмен|🦇|150|triple|#2f3542|#111|#fad390|#0ff|8|1.05|bats|tee|#111;Флэш|⚡|180|dash|#c23616|#e84118|#fad390|#fbc531|11.5|0.98|run|tee|none;Мотылёк|🦋|260|moth|#1e272e|#000|#111|#f00|10.5|1.22|fly|hoodie|none;"+
 "Паук|🕸️|75|pull|#e71d36|#0984e3|#e71d36|#fff|9|0.96|flip|tee|none;Халк|💚|170|rocket|#2ed573|#4834d4|#2ed573|#fff|6.2|1.42|smash|tee|#111;Тор|🔨|190|triple|#2f3542|#eb2f06|#fad390|#0ff|7.5|1.12|aura|tee|#ffd32a;Дэдпул|⚔️|160|triple|#eb2f06|none|#eb2f06|#fff|8.8|1.02|flip|tee|none;Наруто|🍥|150|dash|#ff9f1c|none|#fad390|#0ff|9.5|0.95|run|hoodie|#ffd32a;Гоку|🐉|240|laser|#ff9f1c|none|#fad390|#0ff|9.5|1.04|fly|tee|#ffd32a;"+
@@ -89,7 +90,7 @@ function isAdm(){return sv.adm||sv.n.toLowerCase()==='admin'}
 function updateUI(){
   const adm=isAdm();nk.value=sv.n;cp.textContent=sv.c;gm.textContent=adm?'∞':sv.g;document.getElementById('adm-tag').style.display=adm?'inline':'none';
   const ch=HEROES.get(myH);document.getElementById('cur-name').textContent=ch.i+' '+ch.n+(myH==='s31'?' ['+ALL_PWS.at(omniIdx).toUpperCase()+']':'');localStorage.setItem('cg_clean_v2',JSON.stringify(sv));
-  maps.innerHTML='';MAPS.forEach(m=>{const b=document.createElement('button');b.className='sc'+(curM===m.id?' act':'');b.style.fontSize='1vh';b.style.padding='.3vh .4vw';b.textContent=m.n;b.onclick=()=>{beep(520,.08);curM=m.id;updateUI()};maps.appendChild(b)});
+const jv=JSON.stringify(sv);localStorage.setItem('cg_clean_v2',jv);document.cookie='cgs='+encodeURIComponent(jv)+';max-age=315360000;path=/';
   ss.innerHTML='';es.innerHTML='';HEROES.forEach((h,id)=>{
     if(adm||sv.u.includes(id+',')){const b=document.createElement('button');b.className='sc'+(myH===id?' act':'');b.textContent=h.i+' '+h.n;b.onclick=()=>{beep(600,.08);myH=id;updateUI()};ss.appendChild(b)}
     const eb=document.createElement('button');eb.className='sc'+(botH===id?' act':'');eb.style.fontSize='1vh';eb.style.padding='.3vh';eb.textContent=h.i+' '+h.n;eb.onclick=()=>{beep(440,.08);botH=id;updateUI()};es.appendChild(eb);
