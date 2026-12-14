@@ -195,3 +195,29 @@ function battleLoop(){
   if(curM==='roof'){gX.fillStyle='#0a0e1a';gX.fillRect(-400,-600,2080,1520);gX.fillStyle='#2f3542';gX.fillRect(-400,560,2080,360)}
   else if(curM==='school'){gX.fillStyle='#3dc1d3';gX.fillRect(-400,-600,2080,1520);gX.fillStyle='#e58e26';gX.fillRect(280,180,720,380);gX.fillStyle='#57606f';gX.fillRect(-400,560,2080,360)}
   else if(curM==='stadium'){gX.fillStyle='#0c2461';gX.fillRect(-400,-600,2080,1520);gX.fillStyle='#20bf6b';gX.fillRect(-400,560,2080,360)}
+    else if(curM==='winter'){gX.fillStyle='#0c1a3a';gX.fillRect(-400,-600,2080,1520);drawTree(gX,320,560,1.15);drawTree(gX,960,560,1.15);gX.fillStyle='#dff9fb';gX.fillRect(-400,560,2080,360);gX.fillStyle='#00f2fe';gX.fillRect(-400,560,2080,5);snow.forEach(s=>{s.y+=s.sp;if(s.y>600)s.y=-100;gX.fillStyle='#fff';gX.beginPath();gX.arc(s.x,s.y,s.r,0,6.28);gX.fill()})}
+  else{gX.fillStyle='#0d122b';gX.fillRect(-400,560,2080,360);gX.fillStyle='#00f2fe';gX.fillRect(-400,560,2080,6);if(curM==='traps'){gX.fillStyle='#ff0844';Array.of(420,860).forEach(tx=>{for(let k=-30;k<30;k+=15){gX.beginPath();gX.moveTo(tx+k,560);gX.lineTo(tx+k+7,532);gX.lineTo(tx+k+15,560);gX.fill()}});const sawX=640+Math.sin(gtk*.05)*220;gX.fillStyle='#ced6e0';gX.beginPath();gX.arc(sawX,558,28,0,6.28);gX.fill();gX.strokeStyle='#ff0844';gX.lineWidth=4;gX.stroke()}}
+  if(over&&winF&&winF.y<380){gX.fillStyle='#02030a';gX.fillRect(-500,winF.y-900,2280,1100);for(let i=0;i<80;i++){gX.fillStyle=i%2===0?'#00f2fe':'#fff';gX.fillRect(((i*251)%1600)-150,winF.y-700+((i*173)%900),3,3)}gX.fillStyle='#ff6b81';gX.beginPath();gX.arc(320,winF.y-220,52,0,6.28);gX.fill()}
+  if(!over){p1.upd(p2);p2.upd(p1);p1.dr();p2.dr()}else if(winF){winF.dr();if(winF.st.win==='lio7'&&gtk>45){gX.fillStyle='#ff9f1c';gX.beginPath();gX.moveTo(winF.x-18,winF.y);gX.lineTo(winF.x+18,winF.y);gX.lineTo(winF.x,winF.y+150);gX.fill()}}
+  shots=shots.filter(s=>{s.x+=s.vx;s.y+=s.vy;gX.fillStyle=s.c;gX.fillRect(s.x-20,s.y,40,8);const tg=s.o===p1?p2:p1,spw=s['pw'];if(!over&&Math.abs(s.x-tg.x)<55&&Math.abs(s.y-(tg.y-65*tg.st.h))<100*tg.st.h){if(spw==='sack'){tg.sacks++;tg.sackT=90;if(tg.sacks>=2)tg.dmg(999999);else tg.dmg(tg.mhp*.5)}else{tg.dmg(s.d);if(spw==='freeze')tg.frzT=150;if(spw==='vamp')s.o.hp=Math.min(s.o.mhp,s.o.hp+10);if(spw==='pull')tg.x=s.o.x+s.o.f*70}return false}return s.x>=-50&&s.x<=1330});
+  if(boom>0){boom--;gX.fillStyle='rgba(255,71,87,'+(boom/35)+')';gX.beginPath();gX.arc(p2.x,p2.y-55,(35-boom)*40,0,6.28);gX.fill()}
+  gX.restore();gX.fillStyle='#131a40';gX.fillRect(40,25,420,22);gX.fillRect(820,25,420,22);gX.fillStyle='#00f2fe';gX.fillRect(40,25,420*(p1.hp/p1.mhp),22);gX.fillRect(820+420*(1-p2.hp/p2.mhp),25,420*(p2.hp/p2.mhp),22);
+  gX.fillStyle='#f6d365';gX.font='bold 26px sans-serif';gX.textAlign='center';gX.fillText('00:'+String(sec).padStart(2,'0'),640,46);
+  if(myH==='s31'&&!over){gX.fillStyle='#00f2fe';gX.font='bold 16px sans-serif';gX.fillText('СИЛА lio7 [Q]: '+ALL_PWS.at(omniIdx).toUpperCase(),250,95)}
+  if(p2.hp>0&&p2.hp<=p2.mhp*.25&&!over){gX.fillStyle='#ff0844';gX.font='900 28px sans-serif';gX.fillText('☠️ FINISH HIM! НАЖМИ (E) ДЛЯ ФАТАЛИТИ!',640,120)}
+  gX.fillStyle='#fff';gX.font='bold 17px sans-serif';gX.textAlign='left';gX.fillText(sv.n+' ('+p1.st.n+')',40,70);gX.textAlign='right';gX.fillText('Бот ('+p2.st.n+')',1240,70);
+  if(fat>0)fat--;if(winT>0)winT--;if(!over||winT>0)requestAnimationFrame(battleLoop);
+}
+const mc=document.getElementById('m-ctrl'),isTouch=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
+setInterval(()=>{mc.style.display=(isTouch&&gcv.style.display==='block'&&!over)?'block':'none'},100);
+function bindKey(id,code){const el=document.getElementById(id);el.ontouchstart=e=>{e.preventDefault();keys.add(code)};el.ontouchend=e=>{e.preventDefault();keys.delete(code)}}
+bindKey('b-l','KeyA');bindKey('b-r','KeyD');bindKey('b-j','KeyW');
+document.getElementById('b-p').ontouchstart=e=>{e.preventDefault();if(!over&&p1&&!p1.punchT)p1.punch(p2)};
+document.getElementById('b-s').ontouchstart=e=>{e.preventDefault();if(!over&&p1&&!p1.coolT)p1.sup(p2)};
+document.getElementById('b-q').ontouchstart=e=>{e.preventDefault();if(myH==='s31'&&!over){omniIdx=(omniIdx+1)%ALL_PWS.length;beep(740,.1);updateUI()}};
+document.getElementById('b-e').ontouchstart=e=>{e.preventDefault();if(p1&&p2&&p2.hp>0&&p2.hp<=p2.mhp*.25&&!over)p1.fat(p2)};
+function fitScreen(){const s=document.getElementById('scr'),w=window.innerWidth,h=window.innerHeight,sc=Math.min(w/1280,h/720);s.style.transform=`translate(-50%,-50%) scale(${sc})`}
+window.addEventListener('resize',fitScreen);window.addEventListener('orientationchange',()=>setTimeout(fitScreen,150));fitScreen();
+</script>
+</body>
+</html>
