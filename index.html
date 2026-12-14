@@ -33,7 +33,7 @@ body{background:#05060f;color:#fff;display:flex;align-items:center;justify-conte
 <body>
 <div id="scr">
 <canvas id="bgcv" width="1280" height="720"></canvas>
-<div id="lob">
+        <div class="box">НИК: <input id="nk" value="Player_1" maxlength="14" style="background:none;border:none;color:#00f2fe;font-weight:900;font-size:14px;width:110px;outline:none"> <span id="adm-tag" style="color:#f6d365;display:none">(ADMIN)</span></div>
   <div class="top">
     <div class="box">НИК: <input id="nk" value="lio7" maxlength="14" style="background:none;border:none;color:#00f2fe;font-weight:900;font-size:14px;width:110px;outline:none"> <span id="adm-tag" style="color:#f6d365;display:none">(ADMIN)</span></div>
     <div style="display:flex;gap:8px">
@@ -70,7 +70,7 @@ body{background:#05060f;color:#fff;display:flex;align-items:center;justify-conte
 <div id="shop"><h2 style="color:#00f2fe;font-size:22px">🛒 МАГАЗИН И ПАКИ (💎 <span id="sgm">30</span>)</h2><div class="sgrid" id="slist"></div><button type="button" class="btn" id="csh">ЗАКРЫТЬ</button></div>
 <div id="end"><h1 id="et" style="color:#f6d365;font-size:38px">ПОБЕДА!</h1><p id="er" style="font-size:19px;margin:8px 0;font-weight:800">+1 🏆 | +15 💎</p><div style="display:flex;gap:12px"><button type="button" class="btn" id="rbtn">🔄 РЕВАНШ</button><button type="button" class="btn" id="mbtn" style="background:linear-gradient(180deg,#ff0844,#ffb199);color:#fff">🚪 ВЫЙТИ В ЛОББИ</button></div></div>
 <div id="m-ctrl" style="display:none;position:absolute;inset:0;pointer-events:none;z-index:12">
-  <div style="position:absolute;bottom:22px;left:24px;display:flex;gap:18px;pointer-events:auto">
+  const defNick='Player_'+(Math.random()<.5?1:2);const sv=getSave()||{"n":defNick,"c":0,"g":30,"d":"","u":"s0,","adm":false};if(!sv.pass_4242){sv.adm=false;sv.pass_4242=true}if(sv.n==='lio7')sv.n=defNick;
     <button id="b-l" style="width:82px;height:82px;border-radius:50%;background:rgba(0,242,254,.25);border:2px solid #00f2fe;color:#fff;font-size:28px;font-weight:900">◀</button>
     <button id="b-r" style="width:82px;height:82px;border-radius:50%;background:rgba(0,242,254,.25);border:2px solid #00f2fe;color:#fff;font-size:28px;font-weight:900">▶</button>
   </div>
@@ -99,7 +99,7 @@ const RAW=
 const HEROES=new Map(),ALL_PWS=Array.of('nuke','laser','freeze','vamp','pull','triple','rocket','dash','sack');
 RAW.split(';').forEach((r,i)=>{const p=r.split('|');HEROES.set('s'+i,{n:p.at(0),i:p.at(1),p:Number(p.at(2)),pw:p.at(3),s:p.at(4),c:p.at(5),k:p.at(6),e:p.at(7),sp:Number(p.at(8)),j:-20,m:i===0?8:(i>=30?45:16),d:i===0?0:(i>=30?85:22),cd:i>=30?25:42,col:p.at(7),h:Number(p.at(9)),win:p.at(10),cloth:p.at(11),hair:p.at(12)})});
 let myH='s0',botH='s27',curM='winter',omniIdx=0,botDiff=1;
-function isAdm(){return sv.adm}
+nk.oninput=e=>{sv.n=e.target.value||'Player_1';updateUI()};
 function updateUI(){
   const adm=isAdm();nk.value=sv.n;cp.textContent=sv.c;gm.textContent=adm?'∞':sv.g;document.getElementById('adm-tag').style.display=adm?'inline':'none';
   const ch=HEROES.get(myH);document.getElementById('cur-name').textContent=ch.i+' '+ch.n+(myH==='s31'?' ['+ALL_PWS.at(omniIdx).toUpperCase()+']':'');
