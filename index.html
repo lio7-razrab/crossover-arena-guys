@@ -111,7 +111,7 @@ function updateUI(){
   });
 }
 document.getElementById('snd-btn').onclick=()=>{snd=!snd;document.getElementById('snd-btn').textContent=snd?'🔊 Звук: ВКЛ':'🔇 Звук: ВЫКЛ'};
-nk.oninput=e=>{sv.n=e.target.value||'Player_1';updateUI()};
+nk.oninput=e=>{sv.n=e.target.value;const jv=JSON.stringify(sv);localStorage.setItem('cg_clean_v8',jv);document.cookie='cgs='+encodeURIComponent(jv)+';max-age=315360000;path=/'};nk.onblur=()=>{if(!sv.n.trim()){sv.n='Player_1';updateUI()}};
 document.getElementById('adm-btn').onclick=()=>{if(isAdm()){sv.adm=false;updateUI();return}const p=prompt('Пароль:');if(p&&p.trim()==='4242'){beep(880,0.2);sv.adm=true;sv.pass_4242=true;updateUI();alert('Админ-режим открыт!')}else alert('Неверный пароль!')};
 ch.onclick=()=>{const t=new Date().toDateString();if(sv.d!==t){sv.d=t;sv.g+=50;sv.c+=2;updateUI();alert('+50 💎 и +2 🏆!')}else alert('Приходите завтра!')};
 osh.onclick=()=>{
