@@ -209,8 +209,6 @@ document.getElementById('set-snd').onclick=()=>{sv.snd=sv.snd?0:1;document.getEl
 document.getElementById('set-mus').onclick=()=>{sv.mus=(sv.mus+1)%3;const names=['ВЫКЛ','Новогодняя','Классическая'];document.getElementById('set-mus').textContent='🎵 Музыка: '+names[sv.mus];saveAll()};
 document.getElementById('set-fs').onclick=()=>{const el=document.documentElement;if(!document.fullscreenElement){if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}else{if(document.exitFullscreen)document.exitFullscreen()}};
 updateUI();
-  const bgCols={roof:Array.of('#0a0e1a','#2f3542'),school:Array.of('#3dc1d3','#57606f'),stadium:Array.of('#0c2461','#20bf6b'),volcano:Array.of('#4a0e0e','#2d3436'),icecastle:Array.of('#1e3799','#74b9ff'),space:Array.of('#02030a','#1e272e'),jungle:Array.of('#1e8449','#5c3a21'),cyberarena:Array.of('#130f40','#00f2fe')};
-  ].sort((a,b)=>b.c-a.c);
   TOP.forEach((p,idx)=>{
     const r=document.createElement('div');r.className='box';r.style.display='flex';r.style.justifyContent='space-between';r.style.borderColor=p.me?'#43e97b':'#4facfe';
     r.innerHTML='<span>#'+(idx+1)+' <b style="color:#f6d365">['+p.cl+']</b> '+p.n+' '+(p.me?'(ТЫ)':'')+'</span><span style="color:#f6d365">🏆 '+p.c+'</span>';
