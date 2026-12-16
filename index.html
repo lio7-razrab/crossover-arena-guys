@@ -209,17 +209,6 @@ document.getElementById('set-snd').onclick=()=>{sv.snd=sv.snd?0:1;document.getEl
 document.getElementById('set-mus').onclick=()=>{sv.mus=(sv.mus+1)%3;const names=['ВЫКЛ','Новогодняя','Классическая'];document.getElementById('set-mus').textContent='🎵 Музыка: '+names[sv.mus];saveAll()};
 document.getElementById('set-fs').onclick=()=>{const el=document.documentElement;if(!document.fullscreenElement){if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}else{if(document.exitFullscreen)document.exitFullscreen()}};
 updateUI();
-  TOP.forEach((p,idx)=>{
-    const r=document.createElement('div');r.className='box';r.style.display='flex';r.style.justifyContent='space-between';r.style.borderColor=p.me?'#43e97b':'#4facfe';
-    r.innerHTML='<span>#'+(idx+1)+' <b style="color:#f6d365">['+p.cl+']</b> '+p.n+' '+(p.me?'(ТЫ)':'')+'</span><span style="color:#f6d365">🏆 '+p.c+'</span>';
-    ll.appendChild(r);
-  });
-  document.getElementById('m-lead').style.display='flex';
-};
-document.getElementById('btn-set').onclick=()=>document.getElementById('m-set').style.display='flex';
-document.getElementById('set-snd').onclick=()=>{sv.snd=sv.snd?0:1;document.getElementById('set-snd').textContent=sv.snd?'🔊 Звуки боя: ВКЛ':'🔇 Звуки боя: ВЫКЛ';saveAll()};
-document.getElementById('set-mus').onclick=()=>{sv.mus=(sv.mus+1)%3;const names=['ВЫКЛ','Новогодняя','Классическая'];document.getElementById('set-mus').textContent='🎵 Музыка: '+names[sv.mus];saveAll()};
-document.getElementById('set-fs').onclick=()=>{const el=document.documentElement;if(!document.fullscreenElement){if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}else{if(document.exitFullscreen)document.exitFullscreen()}};
 updateUI();
 const bgX=bgcv.getContext('2d'),snow=new Array();for(let i=0;i<110;i++)snow.push({x:Math.random()*1280,y:Math.random()*720,r:1.5+Math.random()*3.5,sp:0.8+Math.random()*2.2,dr:Math.random()*6.28});
 function drawTree(pen,tx,ty,sc){
