@@ -4,41 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <title>Crossover Arena — Update 2.0</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;font-family:'Segoe UI',sans-serif}
 html,body{width:100%;height:100%;background:#040612;color:#fff;overflow:hidden;touch-action:none}
-#scr{width:1280px;height:720px;background:radial-gradient(circle at 50% 25%,#1b2a5e,#060918 85%);position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;box-shadow:0 0 40px rgba(0,242,254,.2)}
+#scr{width:1280px;height:720px;background:radial-gradient(circle at 50% 25%,#1b2a5e,#060918 85%);position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden}
 #bgcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .modal{position:absolute;inset:0;display:none;background:rgba(5,8,20,.96);flex-direction:column;align-items:center;justify-content:space-between;padding:18px 24px;z-index:30}
 #lob{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12px 18px;z-index:5}
 .top,.bot{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .box{background:rgba(13,20,48,.92);padding:6px 12px;border-radius:12px;border:2px solid #4facfe;font-weight:800;font-size:13px}
 .btn{background:linear-gradient(180deg,#00f2fe,#4facfe);border:2px solid #fff;border-bottom:4px solid #005bea;color:#070913;padding:7px 12px;border-radius:11px;font-weight:900;font-size:12px;cursor:pointer}
-.btn:active{transform:translateY(2px);border-bottom-width:2px}
 .ctr{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
 .pod{width:190px;height:34px;background:radial-gradient(ellipse,#fff,#00f2fe);border-radius:50%;border:2px solid #fff;margin:-16px auto 0}
-#ply{background:linear-gradient(180deg,#ffbe0b,#fb5607);color:#fff;border:3px solid #fff;border-bottom:6px solid #9b2226;padding:14px 42px;font-size:22px;font-weight:900;border-radius:18px;cursor:pointer;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+#ply{background:linear-gradient(180deg,#ffbe0b,#fb5607);color:#fff;border:3px solid #fff;border-bottom:6px solid #9b2226;padding:14px 42px;font-size:22px;font-weight:900;border-radius:18px;cursor:pointer}
 #gcv{display:none;width:100%;height:100%;position:relative;z-index:10}
 .bgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:1180px;max-height:540px;overflow-y:auto;padding:6px}
-.bcard{background:#12193d;border:2.5px solid #4facfe;border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;position:relative;transition:transform .1s}
-.bcard:hover{transform:scale(1.03)}
+.bcard{background:#12193d;border:2.5px solid #4facfe;border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;position:relative}
 .bcard-top{height:86px;display:flex;align-items:center;justify-content:center;font-size:42px;position:relative}
 .bcard-bot{background:#090d24;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900}
-.r-tag{position:absolute;top:5px;left:5px;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000}
+.r-tag{position:absolute;top:5px;left:5px;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:900;color:#fff}
 .w-cols{display:flex;gap:16px;width:1160px;height:520px;align-items:center}
 .w-opts{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:500px;overflow-y:auto;background:#0e1433;padding:12px;border-radius:14px;border:2px solid #4facfe}
 #anim-box{position:absolute;inset:0;background:rgba(3,5,15,.96);z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-@keyframes popIn{0%{transform:scale(.1) rotate(-25deg);opacity:0}70%{transform:scale(1.15) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0)}}
-.pop{animation:popIn .55s cubic-bezier(.17,.89,.32,1.28) forwards}
 .cred-corner{position:absolute;bottom:6px;left:18px;font-size:10px;color:rgba(255,255,255,.55);font-weight:700;pointer-events:none;z-index:6}
 </style>
 </head>
 <body>
 <div id="scr">
 <canvas id="bgcv" width="1280" height="720"></canvas>
-
 <div id="lob">
   <div class="top">
     <div style="display:flex;gap:6px;align-items:center">
@@ -52,7 +46,6 @@ html,body{width:100%;height:100%;background:#040612;color:#fff;overflow:hidden;t
       <button type="button" class="btn" id="btn-set" style="background:#131a40;color:#fff">⚙️</button>
     </div>
   </div>
-
   <div style="display:flex;justify-content:space-between;align-items:flex-start">
     <div style="display:flex;flex-direction:column;gap:6px;width:210px">
       <button type="button" class="btn" id="btn-brawlers" style="background:linear-gradient(180deg,#ff0844,#ff5e62);color:#fff;font-size:14px">🦸 БОЙЦЫ (56)</button>
@@ -62,7 +55,6 @@ html,body{width:100%;height:100%;background:#040612;color:#fff;overflow:hidden;t
       <button type="button" class="btn" id="btn-ch" style="background:linear-gradient(180deg,#fa709a,#fee140)">🎁 СУНДУК (+100🪙)</button>
       <button type="button" class="btn" id="btn-cr" style="background:#131a40;color:#f6d365">👑 Вход Креатора</button>
     </div>
-
     <div style="display:flex;flex-direction:column;gap:6px;width:290px">
       <div class="box"><div style="color:#00f2fe;margin-bottom:4px;font-size:11px">КАРТА (11 АРЕН):</div><div id="maps" style="display:flex;flex-wrap:wrap;gap:3px;max-height:95px;overflow-y:auto"></div></div>
       <div class="box"><div style="color:#43e97b;margin-bottom:4px;font-size:11px">СПОСОБНОСТЬ (КНОПКА R):</div><div id="abils" style="display:flex;flex-wrap:wrap;gap:3px"></div></div>
@@ -70,7 +62,6 @@ html,body{width:100%;height:100%;background:#040612;color:#fff;overflow:hidden;t
       <div class="box"><div style="color:#ff0844;margin-bottom:4px;font-size:11px">ПРОТИВНИК: <span id="bot-lbl" style="color:#fff">Слендермен</span></div><button type="button" class="btn" id="btn-pickbot" style="width:100%;font-size:11px;padding:4px">Выбрать другого бота</button></div>
     </div>
   </div>
-
   <div class="ctr">
     <div id="cur-rare" style="font-size:11px;font-weight:900;padding:2px 10px;border-radius:8px;display:inline-block;margin-bottom:3px">РЯДОВОЙ (РД)</div>
     <div id="cur-name" style="font-weight:900;color:#f6d365;font-size:18px;margin-bottom:2px">🎅 Лёха (Без сил)</div>
@@ -78,71 +69,18 @@ html,body{width:100%;height:100%;background:#040612;color:#fff;overflow:hidden;t
     <canvas id="lcv" width="240" height="240"></canvas>
     <div class="pod"></div>
   </div>
-
-  <div class="bot">
-    <div style="width:680px"></div>
-    <button type="button" id="ply">⚔️ ИГРАТЬ</button>
-  </div>
+  <div class="bot"><div style="width:680px"></div><button type="button" id="ply">⚔️ ИГРАТЬ</button></div>
   <div class="cred-corner">Creators: rataty_688, D1mash_OK, Ilyas_PR0, Ald1k_LEGEND, Sagii_228, lio7</div>
 </div>
-
 <canvas id="gcv" width="1280" height="720"></canvas>
 <div id="sub" style="display:none;position:absolute;bottom:75px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);border:2px solid #00f2fe;padding:8px 22px;border-radius:14px;font-size:20px;font-weight:900;color:#f6d365;z-index:15">🎙️ «Подписывайся на lio7!»</div>
-
-<div id="m-brawlers" class="modal">
-  <div style="display:flex;justify-content:space-between;width:1180px;align-items:center">
-    <h2 id="br-title" style="color:#00f2fe">🦸 БОЙЦЫ</h2>
-    <div id="rare-filters" style="display:flex;gap:5px"></div>
-    <button type="button" class="btn" onclick="closeModals()">ЗАКРЫТЬ</button>
-  </div>
-  <div class="bgrid" id="br-grid"></div>
-</div>
-
-<div id="m-ward" class="modal">
-  <h2 style="color:#a29bfe">👕 ГАРДЕРОБ, ОРУЖИЕ И АКСЕССУАРЫ</h2>
-  <div class="w-cols">
-    <div style="width:280px;background:#0e1433;border:2px solid #00f2fe;border-radius:16px;padding:16px;text-align:center">
-      <canvas id="wcv" width="240" height="280"></canvas>
-      <div style="font-size:12px;color:#f6d365;font-weight:800;margin-top:8px">Оружие и вещи дают бонусы в бою!</div>
-    </div>
-    <div class="w-opts" id="w-list"></div>
-  </div>
-  <button type="button" class="btn" onclick="closeModals()">ГОТОВО</button>
-</div>
-
-<div id="m-shop" class="modal">
-  <h2 style="color:#43e97b">🛒 МАГАЗИН ПАКОВ И АКСЕССУАРОВ (🪙 <span id="scn">150</span>)</h2>
-  <div class="bgrid" id="sh-grid"></div>
-  <button type="button" class="btn" onclick="closeModals()">ЗАКРЫТЬ</button>
-</div>
-
-<div id="m-lead" class="modal">
-  <h2 style="color:#f6d365">🏆 СПИСОК ЛИДЕРОВ И КЛАНЫ</h2>
-  <div id="ld-list" style="width:760px;max-height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div>
-  <button type="button" class="btn" onclick="closeModals()">ЗАКРЫТЬ</button>
-</div>
-
-<div id="m-set" class="modal" style="justify-content:center;gap:16px">
-  <h2 style="color:#00f2fe">⚙️ НАСТРОЙКИ ИГРЫ</h2>
-  <div class="box" style="width:420px;display:flex;flex-direction:column;gap:12px;padding:18px">
-    <button type="button" class="btn" id="set-snd">🔊 Звуки боя: ВКЛ</button>
-    <button type="button" class="btn" id="set-mus" style="background:linear-gradient(180deg,#f6d365,#fda085)">🎵 Музыка в лобби: Новогодняя</button>
-    <button type="button" class="btn" id="set-fs" style="background:linear-gradient(180deg,#43e97b,#38f9d7)">📱 Полный экран (на весь экран)</button>
-  </div>
-  <button type="button" class="btn" onclick="closeModals()">СОХРАНИТЬ И ВЫЙТИ</button>
-</div>
-<div id="anim-box">
-  <h2 id="anim-title" style="color:#f6d365;font-size:32px">ОТКРЫТИЕ ПАКА...</h2>
-  <div id="anim-icon" style="font-size:110px">🎁</div>
-  <div id="anim-name" style="font-size:28px;font-weight:900;color:#00f2fe"></div>
-  <div id="anim-sub" style="font-size:16px;color:#fff"></div>
-  <button type="button" class="btn" id="anim-ok" style="display:none;font-size:18px;padding:12px 32px">ЗАБРАТЬ!</button>
-</div>
-<div id="end" class="modal" style="background:rgba(5,8,20,.78);justify-content:center;gap:14px">
-  <h1 id="et" style="color:#f6d365;font-size:42px">ПОБЕДА!</h1>
-  <p id="er" style="font-size:20px;font-weight:900;color:#ffd32a">+1 🏆 | +30 🪙</p>
-  <div style="display:flex;gap:14px"><button type="button" class="btn" id="rbtn">🔄 РЕВАНШ</button><button type="button" class="btn" id="mbtn" style="background:linear-gradient(180deg,#ff0844,#ffb199);color:#fff">🚪 В ЛОББИ</button></div>
-</div>
+<div id="m-brawlers" class="modal"><div style="display:flex;justify-content:space-between;width:1180px;align-items:center"><h2 id="br-title" style="color:#00f2fe">🦸 БОЙЦЫ</h2><div id="rare-filters" style="display:flex;gap:5px"></div><button type="button" class="btn" onclick="closeModals()">ЗАКРЫТЬ</button></div><div class="bgrid" id="br-grid"></div></div>
+<div id="m-ward" class="modal"><h2 style="color:#a29bfe">👕 ГАРДЕРОБ, ОРУЖИЕ И АКСЕССУАРЫ</h2><div class="w-cols"><div style="width:280px;background:#0e1433;border:2px solid #00f2fe;border-radius:16px;padding:16px;text-align:center"><canvas id="wcv" width="240" height="280"></canvas></div><div class="w-opts" id="w-list"></div></div><button type="button" class="btn" onclick="closeModals()">ГОТОВО</button></div>
+<div id="m-shop" class="modal"><h2 style="color:#43e97b">🛒 МАГАЗИН (🪙 <span id="scn">150</span>)</h2><div class="bgrid" id="sh-grid"></div><button type="button" class="btn" onclick="closeModals()">ЗАКРЫТЬ</button></div>
+<div id="m-lead" class="modal"><h2 style="color:#f6d365">🏆 ЛИДЕРЫ И КЛАНЫ</h2><div id="ld-list" style="width:760px;max-height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div><button type="button" class="btn" onclick="closeModals()">ЗАКРЫТЬ</button></div>
+<div id="m-set" class="modal" style="justify-content:center;gap:16px"><h2 style="color:#00f2fe">⚙️ НАСТРОЙКИ</h2><div class="box" style="width:420px;display:flex;flex-direction:column;gap:12px;padding:18px"><button type="button" class="btn" id="set-snd">🔊 Звуки боя: ВКЛ</button><button type="button" class="btn" id="set-mus">🎵 Музыка: Новогодняя</button><button type="button" class="btn" id="set-fs">📱 Полный экран</button></div><button type="button" class="btn" onclick="closeModals()">ЗАКРЫТЬ</button></div>
+<div id="anim-box"><h2 id="anim-title" style="color:#f6d365;font-size:32px">ОТКРЫТИЕ...</h2><div id="anim-icon" style="font-size:110px">🎁</div><div id="anim-name" style="font-size:28px;font-weight:900;color:#00f2fe"></div><div id="anim-sub" style="font-size:16px;color:#fff"></div><button type="button" class="btn" id="anim-ok" style="display:none;font-size:18px;padding:12px 32px">ЗАБРАТЬ!</button></div>
+<div id="end" class="modal" style="background:rgba(5,8,20,.78);justify-content:center;gap:14px"><h1 id="et" style="color:#f6d365;font-size:42px">ПОБЕДА!</h1><p id="er" style="font-size:20px;font-weight:900;color:#ffd32a"></p><div style="display:flex;gap:14px"><button type="button" class="btn" id="rbtn">🔄 РЕВАНШ</button><button type="button" class="btn" id="mbtn" style="background:linear-gradient(180deg,#ff0844,#ffb199);color:#fff">🚪 В ЛОББИ</button></div></div>
 <div id="m-ctrl" style="display:none;position:absolute;inset:0;pointer-events:none;z-index:12">
   <div id="joy-zone" style="position:absolute;bottom:24px;left:24px;width:150px;height:150px;border-radius:50%;background:rgba(0,242,254,.15);border:3px solid rgba(0,242,254,.5);pointer-events:auto">
     <div id="joy-knob" style="position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,242,254,.65);border:2px solid #fff"></div>
@@ -168,83 +106,8 @@ const MAPS=[{id:'winter',n:'🎄 Зимняя арена'},{id:'traps',n:'⚙️
 const ABILS=[{id:'swap',n:'🔄 Обмен местами',cd:180},{id:'heal',n:'💚 Мега-хил (+50 HP)',cd:240},{id:'shield',n:'🛡️ Энергощит',cd:200},{id:'rage',n:'🔥 Ярость (2x урон)',cd:260}];
 const WARDROBE=[{cat:'wp',id:'none',n:'Без оружия',p:0,b:'Стандарт'},{cat:'wp',id:'katana',n:'⚔️ Катана (+5 удар)',p:120,b:'+5 ближний'},{cat:'wp',id:'hammer',n:'🔨 Молот (+8 удар)',p:250,b:'+8 ближний'},{cat:'wp',id:'blaster',n:'🔫 Бластер (+6 супер)',p:300,b:'+6 супер'},{cat:'hat',id:'none',n:'Без шапки',p:0,b:''},{cat:'hat',id:'santa',n:'🎅 Шапка Санты (+15 HP)',p:0,b:'+15 HP'},{cat:'hat',id:'crown',n:'👑 Корона (+30 HP)',p:400,b:'+30 HP'},{cat:'hat',id:'ushanka',n:'🧢 Ушанка (+20 HP)',p:150,b:'+20 HP'},{cat:'hair',id:'short',n:'Короткие',p:0,b:''},{cat:'hair',id:'spiky',n:'Шипы',p:80,b:''},{cat:'hair',id:'long',n:'Длинные',p:100,b:''},{cat:'hcol',id:'#4b2e1e',n:'Шатен',p:0,b:''},{cat:'hcol',id:'#ffd32a',n:'Блонд',p:60,b:''},{cat:'hcol',id:'#00f2fe',n:'Неон',p:120,b:''},{cat:'hcol',id:'#ff0844',n:'Красный',p:100,b:''},{cat:'outfit',id:'default',n:'Обычная форма',p:0,b:''},{cat:'outfit',id:'winter',n:'🧥 Зимняя куртка (+20 HP)',p:180,b:'+20 HP'},{cat:'outfit',id:'cyber',n:'🦾 Кибер-броня (+35 HP)',p:350,b:'+35 HP'},{cat:'shoe',id:'sneak',n:'Кроссовки',p:0,b:''},{cat:'shoe',id:'boots',n:'👢 Сапоги (+1.2 скорость)',p:140,b:'+1.2 скор.'},{cat:'shoe',id:'turbo',n:'⚡ Турбо-боты (+2.2 скорость)',p:280,b:'+2.2 скор.'},{cat:'acc',id:'none',n:'Без аксессуара',p:0,b:''},{cat:'acc',id:'glasses',n:'🕶️ Очки',p:90,b:''},{cat:'acc',id:'scarf',n:'🧣 Зимний шарф (+10 HP)',p:110,b:'+10 HP'}];
 const RAW="Лёха (Без сил)|🎅|0|none|#7f8fa6|none|#fad390|#000|7|1.0|flip|tee|rd|1;Крик|🔪|150|knife|#111|#000|#fff|#000|8|1.0|shoot|hoodie|sm|0;Кевин|⚙️|600|rocket|#eb2f06|#111|#fad390|#ff0844|10|1.15|smash|hoodie|lg|0;Маска|🎭|450|triple|#2ed573|#fbc531|#2ed573|#000|11|1.05|flip|hoodie|mg|0;Хоумлендер|👁️|220|laser|#1e3799|#eb2f06|#fad390|#f00|7|1.05|fly|tee|mf|0;Супермен|🦸|260|laser|#0984e3|#d63031|#fad390|#0ff|7.5|1.08|fly|tee|lg|0;Саб-Зиро|❄️|200|freeze|#0984e3|none|#fad390|#0ff|8.5|1.02|aura|tee|ld|1;Дракула|🧛|210|vamp|#2d3436|#b33939|#dfe6e9|#f00|7.5|1.05|bats|hoodie|sm|0;Веном|🕷️|300|pull|#111|none|#111|#fff|8.5|1.25|smash|tee|mf|0;Бэтмен|🦇|310|triple|#2f3542|#111|#fad390|#0ff|8|1.05|bats|tee|ep|0;Флэш|⚡|340|dash|#c23616|#e84118|#fad390|#fbc531|11.5|0.98|run|tee|og|0;Мотылёк|🦋|420|moth|#1e272e|#000|#111|#f00|10.5|1.22|fly|hoodie|pr|0;Паук|🕸️|190|pull|#e71d36|#0984e3|#e71d36|#fff|9|0.96|flip|tee|ep|0;Халк|💚|330|rocket|#2ed573|#4834d4|#2ed573|#fff|6.2|1.42|smash|tee|ep|0;Тор|🔨|360|triple|#2f3542|#eb2f06|#fad390|#0ff|7.5|1.12|aura|tee|lg|0;Дэдпул|⚔️|320|triple|#eb2f06|none|#eb2f06|#fff|8.8|1.02|flip|tee|ep|0;Наруто|🍥|300|dash|#ff9f1c|none|#fad390|#0ff|9.5|0.95|run|hoodie|og|0;Гоку|🐉|400|laser|#ff9f1c|none|#fad390|#0ff|9.5|1.04|fly|tee|lg|0;Сайтама|👊|500|rocket|#fbc531|#fff|#fad390|#000|10|1.0|smash|tee|mf|0;Годжо|🤞|480|freeze|#111|none|#fad390|#0ff|9|1.06|aura|hoodie|mg|0;Луффи|👒|290|pull|#eb2f06|none|#fad390|#000|8.5|0.96|flip|tee|ep|0;Вейдер|🌑|380|pull|#111|#000|#111|#f00|6.8|1.22|aura|hoodie|ks|0;Соник|💨|350|dash|#0984e3|none|#fad390|#2ed573|12.5|0.82|run|tee|cb|0;Марио|🍄|180|rocket|#eb2f06|none|#fad390|#000|8|0.78|flip|tee|rd|0;Стив|⛏️|160|knife|#00d2ff|none|#fad390|#000|7.8|1.0|flip|tee|rd|0;Пикачу|⚡|280|laser|#fbc531|none|#fbc531|#000|9.5|0.72|aura|tee|ep|0;Шрек|🧅|220|rocket|#a3cb38|none|#a3cb38|#000|6.8|1.35|smash|tee|an|0;Эль Сильбон|🎒|650|sack|#dfe6e9|none|#f5f6fa|#ff0000|9.5|1.68|bones|skel|sm|0;Канеки|👁️|460|vamp|#111|none|#dfe6e9|#f00|9.2|1.0|bats|hoodie|sm|0;Слендермен|👔|440|pull|#111|none|#fff|#111|9|1.34|bats|hoodie|pr|0;Зимний Лёха|🎄|350|freeze|#0984e3|#fff|#fad390|#00f2fe|8.5|1.02|aura|hoodie|zs|1;Санта-Клаус|🎅|550|triple|#ff0844|#fff|#fad390|#00f2fe|8|1.15|fly|hoodie|zs|1;Снеговик Боб|⛄|320|freeze|#ffffff|#ff9f1c|#ffffff|#000|7.8|1.1|flip|tee|zs|1;Ледяной Голем|🧊|520|rocket|#74b9ff|#0984e3|#74b9ff|#fff|6.5|1.45|smash|tee|ld|1;Кибер-Самурай|⚔️|580|dash|#00f2fe|#111|#fad390|#ff0844|11|1.05|run|hoodie|cb|0;Неоновый Ниндзя|🥷|490|triple|#a29bfe|#00f2fe|#111|#00f2fe|11.5|0.98|flip|hoodie|cb|0;Огненный Дракон|🔥|620|laser|#eb2f06|#f6d365|#eb2f06|#fff|9.5|1.25|fly|tee|og|0;Феникс|🦅|590|laser|#ff9f1c|#ff0844|#f6d365|#fff|10.5|1.1|fly|tee|og|0;Космо-Рейнджер|🚀|470|rocket|#3c40c6|#00f2fe|#fad390|#0ff|9|1.04|fly|hoodie|ks|0;Галактик|🌌|680|pull|#1e272e|#a29bfe|#fff|#00f2fe|9.5|1.2|galaxy|hoodie|ks|0;Древний Фараон|🏺|430|vamp|#f6d365|#cd6133|#fad390|#f6d365|8|1.12|aura|tee|an|0;Рыцарь Тьмы|🗡️|510|knife|#2f3542|#ff0844|#dfe6e9|#f00|8.8|1.14|smash|hoodie|sm|0;Призрак Арены|👻|450|moth|#dfe6e9|#a4b0be|#ffffff|#00f2fe|10.2|1.05|bats|hoodie|pr|0;Кибер-Волк|🐺|540|dash|#2f3542|#00f2fe|#7f8fa6|#00f2fe|11.2|1.15|run|hoodie|cb|0;Архимаг|🔮|560|triple|#8e44ad|#f6d365|#fad390|#e056fd|8.6|1.06|aura|hoodie|mg|0;Теневой Убийца|🌑|530|dash|#111|#ff0844|#2f3542|#f00|11.8|1.0|flip|hoodie|hd|0;Золотой Титан|🏆|750|rocket|#f6d365|#fff|#f6d365|#ff0844|7.5|1.4|smash|tee|lg|0;Хранитель Льда|❄️|610|freeze|#00f2fe|#74b9ff|#dfe6e9|#0ff|9|1.18|aura|hoodie|ld|1;Зимний Демон|👹|690|vamp|#c23616|#74b9ff|#74b9ff|#ff0844|9.8|1.26|bats|hoodie|zs|1;rataty_688|🐀|9999|triple|#00f2fe|#f6d365|#fad390|#00f2fe|12|1.08|galaxy|hoodie|cr|0;D1mash_OK|💎|9999|laser|#43e97b|#00f2fe|#fad390|#43e97b|12|1.1|fly|hoodie|cr|0;Ilyas_PR0|⚡|9999|dash|#f6d365|#ff0844|#fad390|#f6d365|12.5|1.08|run|hoodie|cr|0;Ald1k_LEGEND|👑|9999|rocket|#ff9f1c|#f6d365|#fad390|#ff0844|12|1.15|smash|hoodie|cr|0;Sagii_228|🔥|9999|vamp|#a29bfe|#ff0844|#fad390|#a29bfe|12.2|1.1|bats|hoodie|cr|0;lio7 (CREATOR)|🔥|9999|omni|#00f2fe|#ff0844|#fad390|#00f2fe|13|1.14|lio7|hoodie|cr|0";
-const HEROES=new Map(),ALL_PWS=Array.of('nuke','laser','freeze','vamp','pull','triple','rocket','dash','sack');
-RAW.split(';').forEach((r,i)=>{const p=r.split('|');HEROES.set('s'+i,{id:'s'+i,n:p.at(0),i:p.at(1),p:Number(p.at(2)),pw:p.at(3),s:p.at(4),c:p.at(5),k:p.at(6),e:p.at(7),sp:Number(p.at(8)),j:-20,m:i===0?9:(p.at(12)==='cr'?42:17),d:i===0?0:(p.at(12)==='cr'?80:24),cd:p.at(12)==='cr'?24:40,col:p.at(7),h:Number(p.at(9)),win:p.at(10),cloth:p.at(11),rare:p.at(12),winSkin:p.at(13)==='1'})});
+const HEROES=new Map(),ALL_PWS=['nuke','laser','freeze','vamp','pull','triple','rocket','dash','sack'];
+RAW.split(';').forEach((r,i)=>{const p=r.split('|');HEROES.set('s'+i,{id:'s'+i,n:p[0],i:p[1],p:Number(p[2]),pw:p[3],s:p[4],c:p[5],k:p[6],e:p[7],sp:Number(p[8]),j:-20,m:i===0?9:(p[12]==='cr'?42:17),d:i===0?0:(p[12]==='cr'?80:24),cd:p[12]==='cr'?24:40,col:p[7],h:Number(p[9]),win:p[10],cloth:p[11],rare:p[12],winSkin:p[13]==='1'})});
 let myH='s0',botH='s29',curM='winter',omniIdx=0,botDiff=1,rareFilter='all',pickBotMode=false,actx=null,musTick=0;
 function isCreator(){return sv.cr}
-function getRare(rid){return RARITIES.find(r=>r.id===rid)||RARITIES.at(0)}
-function beep(f,d,t,v){if(!sv.snd)return;try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||0.06,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
-setInterval(()=>{if(!sv.mus||gcv.style.display==='block')return;const xmas=Array.of(330,330,330,330,330,330,330,392,262,294,330,349,349,349,349,330,330,330,294,294,330,294,392),clas=Array.of(262,330,392,523,392,330,294,349,440,587,440,349);const seq=sv.mus===1?xmas:clas;beep(seq.at(musTick%seq.length),0.22,'triangle',0.03);musTick++},360);
-function saveAll(){const jv=JSON.stringify(sv);localStorage.setItem('cg_v2_save',jv);document.cookie='cgs2='+encodeURIComponent(jv)+';max-age=315360000;path=/'}
-function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.style.display='none');pickBotMode=false}
-function getBonuses(){
-  let hp=0,melee=0,sup=0,spd=0;
-  WARDROBE.forEach(w=>{if(sv[w.cat]===w.id){if(w.id==='katana')melee+=5;if(w.id==='hammer')melee+=8;if(w.id==='blaster')sup+=6;if(w.id==='santa')hp+=15;if(w.id==='crown')hp+=30;if(w.id==='ushanka')hp+=20;if(w.id==='winter')hp+=20;if(w.id==='cyber')hp+=35;if(w.id==='boots')spd+=1.2;if(w.id==='turbo')spd+=2.2;if(w.id==='scarf')hp+=10}});
-  const ch=HEROES.get(myH);if(ch&&ch.winSkin){hp+=25;sup+=8}
-  return{hp,melee,sup,spd};
-}
-function updateUI(){
-  const cr=isCreator();cln.value=sv.clan;nk.value=sv.n;cp.textContent=sv.c;cn.textContent=cr?'∞':sv.cn;stk.textContent=sv.stk;
-  document.getElementById('cr-tag').style.display=cr?'inline':'none';
-  const ch=HEROES.get(myH),rr=getRare(ch.rare);
-  document.getElementById('cur-rare').textContent=rr.n.toUpperCase();document.getElementById('cur-rare').style.background=rr.c;
-  document.getElementById('cur-name').textContent=ch.i+' '+ch.n+(ch.pw==='omni'?' ('+ALL_PWS.at(omniIdx).toUpperCase()+')':'');
-  document.getElementById('cur-bonus').textContent=ch.winSkin?'❄️ ЗИМНИЙ БОНУС АКТИВЕН: +25 HP и +8 к суперсиле!':'';
-  document.getElementById('bot-lbl').textContent=HEROES.get(botH).n;
-  saveAll();
-  maps.innerHTML='';MAPS.forEach(m=>{const b=document.createElement('button');b.className='btn';b.style.fontSize='10px';b.style.padding='3px 6px';b.style.background=curM===m.id?'linear-gradient(135deg,#f6d365,#fda085)':'#131a40';b.style.color=curM===m.id?'#000':'#fff';b.textContent=m.n;b.onclick=()=>{beep(520,0.08);curM=m.id;updateUI()};maps.appendChild(b)});
-  abils.innerHTML='';ABILS.forEach(a=>{const b=document.createElement('button');b.className='btn';b.style.fontSize='10px';b.style.padding='3px 6px';b.style.background=sv.ab===a.id?'linear-gradient(135deg,#43e97b,#38f9d7)':'#131a40';b.style.color=sv.ab===a.id?'#000':'#fff';b.textContent=a.n;b.onclick=()=>{beep(620,0.08);sv.ab=a.id;updateUI()};abils.appendChild(b)});
-  diffs.innerHTML='';Array.of({v:0,n:'🟢 Лёгкий'},{v:1,n:'🟡 Средний'},{v:2,n:'🔴 Хард'}).forEach(df=>{const b=document.createElement('button');b.className='btn';b.style.fontSize='10px';b.style.padding='3px 7px';b.style.background=botDiff===df.v?'linear-gradient(135deg,#f6d365,#fda085)':'#131a40';b.style.color=botDiff===df.v?'#000':'#fff';b.textContent=df.n;b.onclick=()=>{beep(560,0.08);botDiff=df.v;updateUI()};diffs.appendChild(b)});
-}
-nk.oninput=e=>{sv.n=e.target.value;saveAll()};nk.onblur=()=>{if(!sv.n.trim()){sv.n='Player_1';updateUI()}};
-cln.oninput=e=>{sv.clan=e.target.value.toUpperCase()||'PRO';saveAll()};
-document.getElementById('btn-cr').onclick=()=>{if(isCreator()){sv.cr=false;updateUI();return}const p=prompt('Пароль Креатора:');if(p&&p.trim()==='4242'){beep(880,0.2);sv.cr=true;sv.pass_4242=true;updateUI();playAnim('👑','РЕЖИМ КРЕАТОРА','Открыты все 56 бойцов, гардероб и бесконечные монеты!')}else alert('Неверный пароль!')};
-document.getElementById('btn-ch').onclick=()=>{const t=new Date().toDateString();if(sv.d!==t){sv.d=t;sv.cn+=100;sv.c+=2;updateUI();playAnim('🎁','ЕЖЕДНЕВНЫЙ СУНДУК','+100 🪙 Монет и +2 🏆 Кубка!')}else playAnim('⏳','СУНДУК ПУСТ','Приходи завтра за новой наградой!')};
-function playAnim(icon,title,sub){const ab=document.getElementById('anim-box'),ic=document.getElementById('anim-icon'),nm=document.getElementById('anim-name'),sb=document.getElementById('anim-sub'),ok=document.getElementById('anim-ok');ab.style.display='flex';ok.style.display='none';document.getElementById('anim-title').textContent='ОТКРЫТИЕ...';ic.textContent='🎁';nm.textContent='';sb.textContent='';ic.className='pop';beep(440,0.15);setTimeout(()=>{beep(660,0.15);ic.textContent='✨'},450);setTimeout(()=>{beep(880,0.25);document.getElementById('anim-title').textContent='ПОЛУЧЕНО!';ic.textContent=icon;ic.className='pop';nm.textContent=title;sb.textContent=sub;ok.style.display='inline-block'},900);ok.onclick=()=>{ab.style.display='none'}}
-function openBrawlers(forBot){
-  pickBotMode=!!forBot;document.getElementById('br-title').textContent=pickBotMode?'🎯 ВЫБЕРИ ПРОТИВНИКА (БОТА)':'🦸 БОЙЦЫ ('+HEROES.size+')';
-  const rf=document.getElementById('rare-filters');rf.innerHTML='';
-  Array.of({id:'all',n:'ВСЕ',c:'#4facfe'}).concat(RARITIES).forEach(r=>{const b=document.createElement('button');b.className='btn';b.style.fontSize='10px';b.style.padding='3px 7px';b.style.background=rareFilter===r.id?r.c:'#131a40';b.style.color='#fff';b.textContent=r.n.split(' ').at(0);b.onclick=()=>{rareFilter=r.id;openBrawlers(pickBotMode)};rf.appendChild(b)});
-  const gr=document.getElementById('br-grid');gr.innerHTML='';
-  HEROES.forEach((h,id)=>{
-    if(rareFilter!=='all'&&h.rare!==rareFilter)return;
-    const rr=getRare(h.rare),own=pickBotMode||isCreator()||sv.u.includes(id+',');
-    const c=document.createElement('div');c.className='bcard';c.style.borderColor=(pickBotMode?botH===id:myH===id)?'#fff':rr.c;
-    c.innerHTML='<div class="bcard-top" style="background:linear-gradient(180deg,'+rr.c+'55,#0a0e24)"><span class="r-tag" style="background:'+rr.c+'">'+rr.n.split(' ').at(0)+'</span><span>'+h.i+'</span></div><div class="bcard-bot"><span>'+h.n+'</span><span style="color:#ffd32a">'+(own?'✓':(h.rare==='cr'?'КРЕАТОР':h.p+'🪙'))+'</span></div>';
-    c.onclick=()=>{if(pickBotMode){botH=id;updateUI();closeModals();return}if(own){myH=id;updateUI();closeModals();return}if(h.rare==='cr'){alert('Доступно только Креаторам!');return}if(sv.cn>=h.p){sv.cn-=h.p;sv.u+=id+',';myH=id;updateUI();closeModals();playAnim(h.i,h.n,'Новый боец разблокирован!')}else alert('Не хватает монет!')};
-    gr.appendChild(c);
-  });
-  document.getElementById('m-brawlers').style.display='flex';
-}
-document.getElementById('btn-brawlers').onclick=()=>openBrawlers(false);
-document.getElementById('btn-pickbot').onclick=()=>openBrawlers(true);
-document.getElementById('btn-shop').onclick=()=>{
-  const cr=isCreator();document.getElementById('scn').textContent=cr?'∞':sv.cn;const sg=document.getElementById('sh-grid');sg.innerHTML='';
-  const PACKS=Array.of(
-    {n:'📦 Рядовой Пак',p:120,i:'📦',c:'#7f8fa6',pool:Array.of('s1','s4','s6','s7','s12','s23','s24','s32')},
-    {n:'🟣 Эпик Пак (ЭП)',p:280,i:'🟣',c:'#9c88ff',pool:Array.of('s9','s12','s13','s15','s20','s25','s35','s42')},
-    {n:'🔥 Огненный и Кибер Пак',p:450,i:'🔥',c:'#ff7f50',pool:Array.of('s10','s16','s22','s34','s36','s37','s43')},
-    {n:'❄️ Зимний Сезон Пак',p:500,i:'🎄',c:'#48dbfb',pool:Array.of('s30','s31','s32','s33','s47','s48')},
-    {n:'👑 Легендарный Пак',p:750,i:'👑',c:'#f6d365',pool:Array.of('s2','s5','s14','s17','s18','s19','s27','s28','s29','s46')}
-  );
-  PACKS.forEach(pk=>{
-    const c=document.createElement('div');c.className='bcard';c.style.borderColor=pk.c;
-    c.innerHTML='<div class="bcard-top" style="background:'+pk.c+'44">'+pk.i+'</div><div class="bcard-bot"><span>'+pk.n+'</span><span style="color:#ffd32a">'+pk.p+'🪙</span></div>';
-    c.onclick=()=>{if(!cr&&sv.cn<pk.p){alert('Не хватает монет!');return}if(!cr)sv.cn-=pk.p;const w=pk.pool.at(Math.floor(Math.random()*pk.pool.length));if(!sv.u.includes(w+','))sv.u+=w+',';myH=w;updateUI();closeModals();const h=HEROES.get(w);playAnim(h.i,h.n,'Выпал из пака: '+pk.n)};
-    sg.appendChild(c);
-  });
-  WARDROBE.filter(w=>w.p>0).forEach(w=>{
-    const own=cr||sv.u.includes('w_'+w.id+',');const c=document.createElement('div');c.className='bcard';c.style.borderColor='#a29bfe';
-    c.innerHTML='<div class="bcard-top" style="background:#a29bfe33;font-size:24px">'+w.n.split(' ').at(0)+'</div><div class="bcard-bot"><span>'+w.n+'</span><span style="color:#ffd32a">'+(own?'КУПЛЕНО':w.p+'🪙')+'</span></div>';
-    c.onclick=()=>{if(own){sv[w.cat]=w.id;updateUI();alert('Надето!');return}if(sv.cn>=w.p){sv.cn-=w.p;sv.u+='w_'+w.id+',';sv[w.cat]=w.id;updateUI();closeModals();playAnim('👕',w.n,'Куплено и надето в гардеробе!')}else alert('Мало монет!')};
-    sg.appendChild(c);
-  });
-  document.getElementById('m-shop').style.display='flex';
-};
-document.getElementById('btn-ward').onclick=()=>{
-  const wl=document.getElementById('w-list');wl.innerHTML='';
-  WARDROBE.forEach(w=>{
-    const own=w.p===0||isCreator()||sv.u.includes('w_'+w.id+',');
-</script>
-</body>
-</html>
+function getRare(rid){return RARITIES.find(r=>r.id===rid)||RARITIES[0]}
