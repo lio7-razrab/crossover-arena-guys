@@ -194,6 +194,21 @@ document.getElementById('btn-lead').onclick=()=>{
   const ll=document.getElementById('ld-list');ll.innerHTML='';
   const TOP=[
     {n:'lio7',cl:'CREATOR',c:99999},{n:'Ald1k_LEGEND',cl:'CREATOR',c:88500},{n:'rataty_688',cl:'CREATOR',c:79200},    {n:'D1mash_OK',cl:'CREATOR',c:74100},{n:'Ilyas_PR0',cl:'CREATOR',c:68900},{n:'Sagii_228',cl:'CREATOR',c:64300},
+        {n:'D1mash_OK',cl:'CREATOR',c:74100},{n:'Ilyas_PR0',cl:'CREATOR',c:68900},{n:'Sagii_228',cl:'CREATOR',c:64300},
+    {n:sv.n,cl:sv.clan,c:sv.c,me:true},{n:'ProGamer_KZ',cl:'PRO',c:450},{n:'SnowKing',cl:'WIN',c:210},{n:'CyberBot',cl:'BOT',c:85}
+  ].sort((a,b)=>b.c-a.c);
+  TOP.forEach((p,idx)=>{
+    const r=document.createElement('div');r.className='box';r.style.display='flex';r.style.justifyContent='space-between';r.style.borderColor=p.me?'#43e97b':'#4facfe';
+    r.innerHTML='<span>#'+(idx+1)+' <b style="color:#f6d365">['+p.cl+']</b> '+p.n+' '+(p.me?'(ТЫ)':'')+'</span><span style="color:#f6d365">🏆 '+p.c+'</span>';
+    ll.appendChild(r);
+  });
+  document.getElementById('m-lead').style.display='flex';
+};
+document.getElementById('btn-set').onclick=()=>document.getElementById('m-set').style.display='flex';
+document.getElementById('set-snd').onclick=()=>{sv.snd=sv.snd?0:1;document.getElementById('set-snd').textContent=sv.snd?'🔊 Звуки боя: ВКЛ':'🔇 Звуки боя: ВЫКЛ';saveAll()};
+document.getElementById('set-mus').onclick=()=>{sv.mus=(sv.mus+1)%3;const names=['ВЫКЛ','Новогодняя','Классическая'];document.getElementById('set-mus').textContent='🎵 Музыка: '+names[sv.mus];saveAll()};
+document.getElementById('set-fs').onclick=()=>{const el=document.documentElement;if(!document.fullscreenElement){if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}else{if(document.exitFullscreen)document.exitFullscreen()}};
+updateUI();
     {n:sv.n,cl:sv.clan,c:sv.c,me:true},{n:'ProGamer_KZ',cl:'PRO',c:450},{n:'SnowKing',cl:'WIN',c:210},{n:'CyberBot',cl:'BOT',c:85}
   ].sort((a,b)=>b.c-a.c);
   TOP.forEach((p,idx)=>{
