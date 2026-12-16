@@ -349,7 +349,6 @@ class Player{
     this.punchT=14;beep(180,0.08,'square');
     const mult=this.rageT>0?2:1;
     if(Math.abs(this.x+this.f*75-en.x)<105&&Math.abs(this.y-en.y)<130){en.dmg((this.st.m+this.bn.melee)*mult);en.x=Math.max(50,Math.min(1230,en.x+this.f*30));shk=7}
-  }
   fat(en){fat=45;boom=35;shk=22;beep(95,0.45,'sawtooth',0.2);en.shdT=0;en.dmg(999999)}
   sup(en){
     const cfg=this.st,rawPw=cfg.pw;if(rawPw==='none')return;
@@ -361,8 +360,8 @@ class Player{
     if(pw==='dash'||pw==='moth'){this.x=Math.max(60,Math.min(1220,this.x+this.f*270));if(Math.abs(this.x-en.x)<130)en.dmg(dm);return}
     if(pw==='triple'){Array.of(-3,0,3).forEach(vy=>shots.push({x:this.x+this.f*40,y:this.y-85*cfg.h,vx:this.f*16,vy,d:dm,o:this,c:cfg.col,pw}));return}
     shots.push({x:this.x+this.f*40,y:this.y-85*cfg.h,vx:this.f*18,vy:0,d:dm,o:this,c:cfg.col,pw});
-  }
     dr(){const wMode=winF===this?this.st.win:'';drawFighter(gX,this.x,this.y,this.f,this.hid,gtk,Math.abs(this.vx)>0.1,this.punchT>0,1.08,this.frzT>0,this.sackT,wMode,!this.isBot,this.shdT)}
+    }
 }
 
 function endMatch(win){
