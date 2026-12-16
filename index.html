@@ -41,15 +41,6 @@ html,body{width:100%;height:100%;background:#040612;color:#fff;overflow:hidden;t
 <body>
 <div id="scr">
 <canvas id="bgcv" width="1280" height="720"></canvas>
-
-<div id="load-scr">
-  <div style="font-size:48px;font-weight:900;color:#f6d365;text-shadow:0 4px 15px rgba(0,242,254,.6)">❄️ CROSSOVER ARENA ❄️</div>
-  <div style="font-size:16px;color:#00f2fe;font-weight:800">НОВОГОДНЕЕ ОБНОВЛЕНИЕ • ЗАГРУЗКА АРЕНЫ</div>
-  <div class="l-bar-w"><div id="l-bar"></div></div>
-  <div id="l-pct" style="font-size:24px;font-weight:900;color:#fff">0%</div>
-  <div style="font-size:11px;color:#a29bfe;font-weight:700">Creators: rataty_688 • D1mash_OK • Ilyas_PR0 • Ald1k_LEGEND • Sagii_228 • lio7</div>
-</div>
-
 <div id="lob">
   <div class="top">
     <div style="display:flex;gap:6px;align-items:center">
@@ -310,8 +301,6 @@ function lobbyLoop(){
   requestAnimationFrame(lobbyLoop);
 }
 lobbyLoop();
-let loadPct=0;const ldTimer=setInterval(()=>{loadPct+=4;if(loadPct>=100){loadPct=100;clearInterval(ldTimer);setTimeout(()=>{document.getElementById('load-scr').style.display='none'},250)}document.getElementById('l-bar').style.width=loadPct+'%';document.getElementById('l-pct').textContent=loadPct+'%'},45);
-
 const gX=gcv.getContext('2d');let keys=new Set(),shots=new Array(),over=0,gtk=0,sec=60,boom=0,fat=0,shk=0,winF=null,winT=0,p1,p2;
 onkeydown=e=>{keys.add(e.code);if(e.code==='KeyQ'&&p1&&p1.st.pw==='omni'&&!over){omniIdx=(omniIdx+1)%ALL_PWS.length;beep(740,0.1);updateUI()}if(e.code==='KeyE'&&p1&&p2&&p2.hp>0&&p2.hp<=p2.mhp*0.25&&!over)p1.fat(p2);if(e.code==='KeyR'&&p1&&!over)p1.useAbil(p2);if(e.code==='KeyF'&&p1&&!over)p1.useShield();if(e.code==='KeyH'&&p1&&!over)p1.useHeal()};
 onkeyup=e=>keys.delete(e.code);gcv.onmousedown=e=>{if(over||!p1)return;if(e.button===0&&!p1.punchT)p1.punch(p2);if(e.button===2&&!p1.coolT)p1.sup(p2)};gcv.oncontextmenu=e=>e.preventDefault();
